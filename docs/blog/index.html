@@ -8,5 +8,21 @@
 </head>
 <body>
     <h1>ブログ</h1>
+    <ul id="place"></ul>
+    <noscript>js使ってリンク生成してるから表示されてません</noscript>
+    <script>
+        const place = document.getElementById("place");
+        const current = 1;//ブログ更新したらここを変えること！
+        let i = 1;
+        while(i <= current){
+            const li = document.createElement("li");
+            const bloglink = document.createElement("a");
+            bloglink.href = "https://p-catmel.github.io/catmel/blog/" + i + ".html";
+            bloglink.textContent = i + "番目のブログ"
+            li.appendChild(bloglink);
+            place.appendChild(li);
+            i++
+        }
+    </script>
 </body>    
 </html>
