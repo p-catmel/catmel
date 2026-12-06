@@ -10,7 +10,8 @@ if(document.cookie){
 else{
     builds = [
         {name:"cursor",cost:15,owned:0,mpb:1,pow:1},
-        {name:"laborer",cost:100,owned:0,mpb:15,pow:1}
+        {name:"laborer",cost:100,owned:0,mpb:15,pow:1},
+        {name:"farm",cost:1000,owned:0,mpb:30,pow:1}
     ];
 }
 function updatemps(builds){
