@@ -3,6 +3,10 @@ let upgrads = null;
 let money = 0;
 let mps = 0;
 let mpc = 1;
+let fevermagn = 0;
+let nowfever = [{}];
+let fevers = ["lucky","fever","buildfever","clickfever"];
+let othermagn = [{name:"feversec",time:180}];
 const showbuilds = document.getElementById('showbuilds')
 if(document.cookie){
     console.log("temp");
