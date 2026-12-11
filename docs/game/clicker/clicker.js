@@ -1,12 +1,15 @@
+const area = document.getElementById('area');
+const feverbutton = document.getElementById('feverbutton');
 let builds = null;
 let upgrads = null;
 let money = 0;
 let mps = 0;
 let mpc = 1;
 let fevermagn = 0;
+let feverinterval = 0;
 let nowfever = [{}];
 let fevers = ["lucky","fever","buildfever","clickfever"];
-let othermagn = [{name:"feversec",time:180}];
+let othermagn = [{name:"feversec",time:180},{name:"fevermaxinterval",time:240}];
 const showbuilds = document.getElementById('showbuilds')
 if(document.cookie){
     console.log("temp");
@@ -64,8 +67,64 @@ function clicked(mpc){
 function increase(mps){
     money += mps;
 }
+function feverprocess(){
+    if(feverinterval > 0){
+        feverinterval -= 1;
+        return;
+    }
+    else if(feverinterval == 0){
+        feverbutton.style.display = 'block';
+        feverbutton.style.left = Math.floor(Math.random() * (area.clientWidth - feverbutton.width));
+        feverbutton.style.top = Math.floor(Math.random() * (area.clientHeight - feverbutton.height));
+        feverinterval -= 1;
+        return;
+    }
+    else if(feverinterval > -3){
+        feverbutton.style.width += "10px";
+        feverbutton.style.height += "10px";
+        feverinterval -= 1;
+        return;
+    }
+    else if(feverinterval <= -3 && feverinterval > -8){
+        feverinterval -=1;
+        return;
+    }
+    else if(feverinterval < -7 && feverinterval > -10){
+        feverbutton.style.width -= 10;
+        feverbutton.style.height -= 10;
+        feverinterval -= 1;
+        return;
+    }
+    else if(feverinterval < -9){
+        feverinterval = Math.floor(Math.random() * othermagn.find(i => i.name == "fevermaxinterval").time) + 60;
+        feverbutton.style.display = 'none';
+        feverbutton.style.width = 100;
+        feverbutton.style.height = 100;
+        feverinterval -= 1;
+        return;
+    }
+}
+feverbutton.addEventListener("click", function (e) {
+    let double = false;
+    const feverkind = fevers.length;
+    const choosefever = fevers[Math.round(Math.random() * feverkind)];
+    if(choosefever = "lucky"){
+        money += ((mps * fevermagn) * 60);
+        alert("ラッキー！");
+    }
+    else if(choosefever = "fever"){
+        nowfever.forEach(n => {
+            if(n.name == "fever"){
+                temp;
+            }
+        });
+    }
+});
 setInterval(() => {
     increase(mps);
     show();
+    feverprocess();
+    console.log(feverinterval);
 }, 1000);
 gb(builds);
+feverinterval = 5;
