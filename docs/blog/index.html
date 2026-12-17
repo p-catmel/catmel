@@ -1,11 +1,15 @@
 <html>
+
 <head>
     <meta lang="ja">
     <title>_catmelのサイト</title>
     <style>
-        body{background-color: #e5ebee;}
+        body {
+            background-color: #e5ebee;
+        }
     </style>
 </head>
+
 <body>
     <span>[<a href="../">もどる</a>]</span>
     <h1>ブログ</h1>
@@ -14,9 +18,9 @@
     <noscript>js使ってリンク生成してるから表示されてません</noscript>
     <script>
         const place = document.getElementById("place");
-        const current = 2;//ブログ更新したらここを変えること！
+        const current = 3;//ブログ更新したらここを変えること！
         let i = 1;
-        while(i <= current){
+        while (i <= current) {
             const li = document.createElement("li");
             const bloglink = document.createElement("a");
             bloglink.href = "https://p-catmel.github.io/catmel/blog/" + i + ".html";
@@ -26,5 +30,6 @@
             i++
         }
     </script>
-</body>    
+</body>
+
 </html>
